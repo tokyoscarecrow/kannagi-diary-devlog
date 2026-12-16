@@ -1,6 +1,11 @@
-config_version: v3.2.1
-last_updated: '2026-10-24'
+config_version: v3.2.2
+last_updated: '2026-12-16'
 changelog:
+- version: v3.2.2
+  changes:
+  - OUTPUT_FORMAT_CONSTRAINTS に notation（括弧・記号の使い分け）を新設
+  - モノローグ（心の中の声）を（）に分離。EP01〜EP03で――と兼用していた表記をEP04以降で改める
+  - 独立行の――を『書かれた文字』（メモ・札・書類・画面）専用とする
 - version: v3.2.1
   changes:
   - 真魚の敬語原則を対人発話に限定し、独り言・内心は自然な常体を許容
@@ -317,3 +322,29 @@ notes:
 OUTPUT_FORMAT_CONSTRAINTS:
   forbidden:
   - horizontal rules (---)
+  notation:
+    applies_from: EP04（EP01〜EP03の公開原稿は遡って改めない）
+    marks:
+      spoken:
+        mark: 「」
+        use: 声に出した台詞。独り言として声に出したものを含む
+      device_voice:
+        mark: 『』
+        use: 電話・動画・放送など、機器越しに聞こえる声
+      monologue:
+        mark: （）
+        use: 心の中の声（モノローグ）。声には出していない言葉
+      written_text_standalone:
+        mark: 独立行の――
+        use: 書かれた文字（メモ・札・掲示・書類・画面の表示）を一行として示す
+        punctuation: 文でないもの（札・見出し・番号など）には句点を付けない
+      written_text_inline:
+        mark: 「」（地の文に埋め込む）
+        use: 地の文の中で短く触れる文字
+        example: チョークで小さく「係決め」と書かれている
+    rules:
+    - 括弧（「」『』（））の閉じの直前に句点を付けない
+    - ダッシュは――（U+2015を2つ）を用いる。U+2014（—）は使わない
+    - 心の中の声を――で表記しない
+    - 同じ言葉を心の中で思い、のちに声に出す場合は、それぞれの時点の表記に従う（例：（……ここに、お父さんがいる）→「ここに、お父さんがいる」）
+    rationale: 「」『』は収録対象の台詞、（）はモノローグ、――は収録対象外の書かれた文字として、台本化の際に機械的に判別できるようにする
